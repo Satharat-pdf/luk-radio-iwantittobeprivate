@@ -1,0 +1,13 @@
+{
+  "name": "วิทยุของลูก",
+  "short_name": "วิทยุลูก",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2b2340",
+  "theme_color": "#2b2340",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
