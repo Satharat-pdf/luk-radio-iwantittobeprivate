@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วิทยุของลูก</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="วิทยุลูก">
+<meta name="theme-color" content="#2b2340">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="logo"><span class="px-note"></span>วิทยุของ<span id="petName">ลูก</span></div>
+    <button id="btnSettings" class="icon-btn" aria-label="ตั้งค่า"><span class="px-gear"></span><i id="syncDot" class="dot"></i></button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="stage" class="stage" data-genre="lofi_hiphop">
+    <div class="sky"><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i><i class="star s4"></i><i class="star s5"></i><i class="moon"></i></div>
+    <div class="notes" id="notes"></div>
+    <div class="ground"></div>
+    <div class="chars">
+      <div id="man" class="sprite man"></div>
+      <div id="seal" class="sprite seal"></div>
+    </div>
+  </section>
+
+  <section class="now box">
+    <div class="tape-name" id="tapeName">เลือกแนวเพลงด้านล่าง</div>
+    <div class="title" id="title">—</div>
+    <div class="meta" id="meta"></div>
+    <div class="progress" id="progress"><div id="bar" class="fill"></div></div>
+    <div class="times"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+    <div class="controls">
+      <button id="btnPrev" class="pbtn" aria-label="ก่อนหน้า"><span class="px-prev"></span></button>
+      <button id="btnPlay" class="pbtn big" aria-label="เล่น"><span id="playIcon" class="px-play"></span></button>
+      <button id="btnNext" class="pbtn" aria-label="ข้าม"><span class="px-next"></span></button>
+    </div>
+    <div class="rate">
+      <button class="rbtn" data-how="like"><span class="px-heart"></span>ชอบ</button>
+      <button class="rbtn" data-how="meh"><span class="px-meh"></span>เฉย ๆ</button>
+      <button class="rbtn" data-how="dislike"><span class="px-x"></span>ไม่ชอบ</button>
+    </div>
+    <div class="loading" id="loading" hidden><div class="progress"><div id="dlBar" class="fill"></div></div><span id="dlText"></span></div>
+  </section>
+
+  <section class="box">
+    <h2>แนวเพลง</h2>
+    <div class="genres" id="genres"></div>
+  </section>
+
+  <section class="box">
+    <h2>ในเทปนี้</h2>
+    <ol class="tracks" id="tracks"></ol>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<dialog id="dlg" class="box dlg">
+  <h2>ตั้งค่า</h2>
+  <p class="hint">ใส่ GitHub token เพื่อให้คะแนนส่งกลับไปสอนลูกบนคอม (เก็บไว้ในเครื่องนี้เท่านั้น)</p>
+  <label>Repo <input id="inRepo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ชื่อผู้ใช้/ชื่อrepo"></label>
+  <label>Token <input id="inToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..."></label>
+  <div class="row">
+    <button id="btnSave" class="tbtn">บันทึก + ทดสอบ</button>
+    <span id="testMsg" class="hint"></span>
+  </div>
+  <p class="hint" id="queueInfo"></p>
+  <div class="row">
+    <button id="btnSyncNow" class="tbtn">ส่งคะแนนตอนนี้</button>
+    <button id="btnAll" class="tbtn">โหลดทุกแนวไว้ฟังออฟไลน์</button>
+  </div>
+  <div class="row">
+    <button id="btnClear" class="tbtn ghost">ลบเทปที่โหลดไว้</button>
+    <button id="btnClose" class="tbtn">ปิด</button>
+  </div>
+</dialog>
+
+<audio id="au" preload="auto" playsinline></audio>
+<script src="app.js"></script>
+</body>
+</html>
